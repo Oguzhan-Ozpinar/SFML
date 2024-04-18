@@ -42,6 +42,8 @@ std::vector<VideoMode> VideoModeImpl::getFullscreenModes()
     std::vector<VideoMode> modes;
 
     // Retrieve all modes available for main screen only.
+    CFMutableDictionaryRef options = CFDictionaryCreateMutable(NULL, 0, &kCFCopyStringDictionaryKeyCallBacks, &kCFTypeDictionaryValueCallBacks);
+    CFDictionaryAddValue(options, kCGDisplayShowDuplicateLowResolutionModes, kCFBooleanTrue);
     CFArrayRef cgmodes = CGDisplayCopyAllDisplayModes(CGMainDisplayID(), NULL);
 
     if (cgmodes == NULL)
@@ -51,6 +53,8 @@ std::vector<VideoMode> VideoModeImpl::getFullscreenModes()
     }
 
     VideoMode desktop = getDesktopMode();
+
+    modes.push_back(desktop);
 
     // Loop on each mode and convert it into a sf::VideoMode object.
     const CFIndex modesCount = CFArrayGetCount(cgmodes);
@@ -71,6 +75,7 @@ std::vector<VideoMode> VideoModeImpl::getFullscreenModes()
 
     // Clean up memory.
     CFRelease(cgmodes);
+    CFRelease(options);
 
     return modes;
 }
