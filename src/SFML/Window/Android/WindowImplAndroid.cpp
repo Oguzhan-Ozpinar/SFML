@@ -572,11 +572,12 @@ Keyboard::Key WindowImplAndroid::androidKeyToSF(int32_t key)
         case AKEYCODE_9:                  return Keyboard::Num9;
         case AKEYCODE_STAR:
         case AKEYCODE_POUND:
-        case AKEYCODE_DPAD_UP:
-        case AKEYCODE_DPAD_DOWN:
-        case AKEYCODE_DPAD_LEFT:
-        case AKEYCODE_DPAD_RIGHT:
-        case AKEYCODE_DPAD_CENTER:
+        // TV remotes and gamepads: the D-pad acts as the arrow keys, its centre as Enter
+        case AKEYCODE_DPAD_UP:            return Keyboard::Up;
+        case AKEYCODE_DPAD_DOWN:          return Keyboard::Down;
+        case AKEYCODE_DPAD_LEFT:          return Keyboard::Left;
+        case AKEYCODE_DPAD_RIGHT:         return Keyboard::Right;
+        case AKEYCODE_DPAD_CENTER:        return Keyboard::Enter;
         case AKEYCODE_VOLUME_UP:
         case AKEYCODE_VOLUME_DOWN:
         case AKEYCODE_POWER:
@@ -650,10 +651,11 @@ Keyboard::Key WindowImplAndroid::androidKeyToSF(int32_t key)
         case AKEYCODE_PAGE_DOWN:          return Keyboard::PageDown;
         case AKEYCODE_PICTSYMBOLS:
         case AKEYCODE_SWITCH_CHARSET:
-        case AKEYCODE_BUTTON_A:
-        case AKEYCODE_BUTTON_B:
+        case AKEYCODE_NUMPAD_ENTER:       return Keyboard::Enter;
+        case AKEYCODE_BUTTON_A:           return Keyboard::Enter;
+        case AKEYCODE_BUTTON_B:           return Keyboard::Escape;
+        case AKEYCODE_BUTTON_X:           return Keyboard::Space;
         case AKEYCODE_BUTTON_C:
-        case AKEYCODE_BUTTON_X:
         case AKEYCODE_BUTTON_Y:
         case AKEYCODE_BUTTON_Z:
         case AKEYCODE_BUTTON_L1:
